@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bruno Santos | Software Tester & Quality Assurance (QA) Analyst</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0B0F19',
+                        surface: '#111827',
+                        surfaceLight: '#1E293B',
+                        emeraldAccent: '#10B981',
+                        cyanAccent: '#06B6D4',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for glassmorphism, subtle grid & transitions -->
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .bg-tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.38);
+            box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.16);
+            transform: translateY(-2px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300 relative">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 bg-tech-grid pointer-events-none z-0"></div>
+    <div class="fixed top-[-10%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-emerald-500/10 blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- Sticky Navigation Bar with Quick Edit Mode & Language Switcher -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 p-[1px]">
+                    <div class="w-full h-full bg-obsidian rounded-[7px] flex items-center justify-center font-mono font-bold text-emerald-400 group-hover:bg-transparent group-hover:text-obsidian transition-colors">
+                        BS
+                    </div>
+                </div>
+                <span class="font-bold tracking-tight text-white text-lg">Bruno<span class="text-emerald-400">.qa</span></span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-emerald-400 transition" data-i18n="nav_about">Sobre</a>
+                <a href="#skills" class="hover:text-emerald-400 transition" data-i18n="nav_skills">Competências QA</a>
+                <a href="#projects" class="hover:text-emerald-400 transition" data-i18n="nav_projects">Cases de QA</a>
+                <a href="#experience" class="hover:text-emerald-400 transition" data-i18n="nav_experience">Experiência & Certificações</a>
+                <a href="#contact" class="hover:text-emerald-400 transition" data-i18n="nav_contact">Contato</a>
+            </nav>
+
+            <!-- Header Controls: Edit Mode, Language Toggle & Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Quick Edit Mode Button -->
+                <button id="toggle-edit-mode" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-mono text-xs transition flex items-center gap-1.5" title="Editar textos diretamente na página">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    <span id="edit-mode-label" data-i18n="btn_edit_mode">Editar Página</span>
+                </button>
+
+                <!-- PT-BR / EN Toggle -->
+                <div class="flex items-center bg-slate-900 border border-slate-700/80 rounded-lg p-0.5 font-mono text-xs" role="group" aria-label="Language Switcher">
+                    <button id="lang-pt" type="button" class="px-2.5 py-1 rounded-md bg-emerald-500 text-obsidian font-bold transition">PT</button>
+                    <button id="lang-en" type="button" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">EN</button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 focus:outline-none" aria-label="Abrir menu">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Edit Mode Active Indicator Strip -->
+        <div id="edit-mode-banner" class="hidden bg-emerald-950/90 border-t border-emerald-500/30 px-4 py-2 text-center text-xs text-emerald-200 font-mono">
+            <span data-i18n="edit_banner_msg">Modo de Edição Ativo: Clique em qualquer título, empresa, data ou descrição para alterar o texto. Clique em "Salvar Edições" para finalizar.</span>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-surface border-b border-slate-800 px-4 pt-2 pb-5 space-y-1.5">
+            <a href="#about" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400 text-sm font-medium" data-i18n="nav_about">Sobre</a>
+            <a href="#skills" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400 text-sm font-medium" data-i18n="nav_skills">Competências QA</a>
+            <a href="#projects" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400 text-sm font-medium" data-i18n="nav_projects">Cases de QA</a>
+            <a href="#experience" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400 text-sm font-medium" data-i18n="nav_experience">Experiência & Certificações</a>
+            <a href="#contact" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-emerald-400 text-sm font-medium" data-i18n="nav_contact">Contato</a>
+        </div>
+    </header>
+
+    <main id="top" class="relative z-10">
+        <!-- 1. HERO SECTION -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pt-24 md:pb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Name, Role, Summary & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Availability & Location Pill -->
+                    <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-slate-300">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span data-i18n="hero_status">Disponível para oportunidades em QA</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-cyan-400 inline-flex items-center gap-1 editable-field" contenteditable="false">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Gold Coast, QLD, Australia
+                        </span>
+                    </div>
+
+                    <!-- Name & Role -->
+                    <div class="space-y-3">
+                        <p class="font-mono text-emerald-400 text-sm sm:text-base tracking-wide" data-i18n="hero_greeting">Olá, eu sou</p>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight editable-field" contenteditable="false">
+                            Bruno Santos
+                        </h1>
+                        <h2 class="text-xl sm:text-2xl font-semibold text-gradient leading-snug editable-field" contenteditable="false" data-i18n="hero_role">
+                            Software Tester | Quality Assurance (QA) Analyst
+                        </h2>
+                    </div>
+
+                    <!-- Concise Summary -->
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed editable-field" contenteditable="false" data-i18n="hero_summary">
+                        Analista de Garantia da Qualidade focado na prevenção de defeitos, confiabilidade de software e validação rigorosa de aplicações. Experiência prática em testes funcionais, exploratórios, regressivos, validação de APIs REST e integridade de dados.
+                    </p>
+
+                    <!-- Action Buttons: Ver Cases de QA, LinkedIn, Contato -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-obsidian font-bold text-sm shadow-lg shadow-emerald-500/20 transition inline-flex items-center gap-2">
+                            <span data-i18n="hero_cta_cases">Ver Cases de QA</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/bruno-santos-tester/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm transition inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+
+                        <a href="#contact" class="px-5 py-3.5 rounded-xl text-slate-300 hover:text-emerald-400 font-medium text-sm transition inline-flex items-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <span data-i18n="hero_cta_contact">Contato</span>
+                        </a>
+                    </div>
+
+                    <!-- Key QA Focus Strip -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-white font-mono">STLC</div>
+                            <div class="text-xs text-slate-400" data-i18n="metric_1">Ciclo Completo QA</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-white font-mono">REST & SQL</div>
+                            <div class="text-xs text-slate-400" data-i18n="metric_2">Validação de Dados</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-white font-mono">ISTQB</div>
+                            <div class="text-xs text-slate-400" data-i18n="metric_3">Padrões de Qualidade</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: QA Test Suite Execution Report Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-2xl overflow-hidden shadow-2xl border border-slate-700/70 animate-float">
+                        <div class="bg-slate-900/95 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">qa_release_signoff.json</span>
+                            <span class="text-emerald-400 text-xs font-mono font-semibold">● VERIFIED</span>
+                        </div>
+                        
+                        <div class="p-6 font-mono text-xs sm:text-sm space-y-3 leading-relaxed bg-obsidian/65">
+                            <div class="text-slate-500">// Software Quality Assurance Summary</div>
+                            <div>
+                                <span class="text-cyan-400">const</span> <span class="text-emerald-400">qaProfile</span> = {
+                            </div>
+                            <div class="pl-4">
+                                <span class="text-slate-300">tester:</span> <span class="text-amber-300">"Bruno Santos"</span>,
+                            </div>
+                            <div class="pl-4">
+                                <span class="text-slate-300">specialty:</span> <span class="text-amber-300">"Software Testing & QA"</span>,
+                            </div>
+                            <div class="pl-4">
+                                <span class="text-slate-300">coreTesting:</span> [
+                                <div class="pl-4 text-emerald-300">
+                                    "Functional & Exploratory",<br>
+                                    "Regression & Smoke Suites",<br>
+                                    "REST API & SQL Validation"
+                                </div>
+                                ],
+                            </div>
+                            <div class="pl-4">
+                                <span class="text-slate-300">deliverables:</span> <span class="text-amber-300">"Test Plans, RTM & Bug Reports"</span>,
+                            </div>
+                            <div class="pl-4">
+                                <span class="text-slate-300">qualityGate:</span> <span class="text-cyan-300">"Zero Critical Defects"</span>
+                            </div>
+                            <div>};</div>
+                            
+                            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                                <span>Coverage: <span class="text-emerald-400 font-semibold">100% Critical Paths</span></span>
+                                <a href="https://www.linkedin.com/in/bruno-santos-tester/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">
+                                    /in/bruno-santos-tester ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/60 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="about_tag">// 01. Mentalidade de Qualidade</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="about_title">
+                        Prevenção de Falhas e Confiabilidade em Cada Entrega
+                    </h2>
+                    <p class="text-slate-400 text-sm leading-relaxed" data-i18n="about_subtitle">
+                        Atuação 100% dedicada à Garantia da Qualidade de Software, unindo pensamento analítico, rigor técnico e comunicação clara com o time de produto.
+                    </p>
+                    
+                    <div class="pt-4 space-y-3">
+                        <div class="glass-card p-4 rounded-xl flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-white" data-i18n="pillar_1_title">Olhar Crítico & Exploratório</h3>
+                                <p class="text-xs text-slate-400 mt-0.5" data-i18n="pillar_1_desc">Descoberta antecipada de casos de borda, falhas em regras de negócio e gargalos de usabilidade.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <path d="m9 15 2 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-white" data-i18n="pillar_2_title">Documentação & Rastreabilidade</h3>
+                                <p class="text-xs text-slate-400 mt-0.5" data-i18n="pillar_2_desc">Planos de teste estruturados, matrizes de rastreabilidade (RTM) e bug reports objetivos com evidências.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+                    <p class="editable-field" contenteditable="false" data-i18n="about_p1">
+                        Sou <strong>Testador de Software / Analista de Quality Assurance (QA)</strong> com atuação focada exclusivamente em assegurar que sistemas web, mobile e APIs entreguem precisão funcional, estabilidade e uma excelente jornada para o usuário final.
+                    </p>
+                    <p class="editable-field" contenteditable="false" data-i18n="about_p2">
+                        Participo ativamente de todas as etapas do ciclo de qualidade (STLC): refinamento de histórias de usuário e critérios de aceite em BDD/Gherkin, criação de planos e casos de teste aplicando técnicas como Particionamento de Equivalência e Análise de Valor Limite, execução de testes funcionais, exploratórios, Smoke/Sanity e regressão.
+                    </p>
+                    <p class="editable-field" contenteditable="false" data-i18n="about_p3">
+                        No back-end e camada de dados, valido contratos de APIs REST via Postman e Swagger/OpenAPI e executo consultas SQL para confirmar a integridade das informações persistidas, documentando cada defeito de forma clara e reproduzível no Jira, TestRail ou Zephyr.
+                    </p>
+
+                    <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2.5">
+                        <span class="px-3 py-1 rounded-full bg-slate-800/80 text-xs font-mono text-emerald-400 border border-slate-700">#QualityAssurance</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800/80 text-xs font-mono text-cyan-400 border border-slate-700">#SoftwareTesting</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800/80 text-xs font-mono text-slate-300 border border-slate-700">#BugHunting</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800/80 text-xs font-mono text-slate-300 border border-slate-700">#APITesting</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CORE QA SKILLS SECTION WITH INTERACTIVE CATEGORY TABS -->
+        <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/60 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="skills_tag">// 02. Competências Técnicas em QA</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-2" data-i18n="skills_title">Habilidades & Ferramentas de Teste</h2>
+                </div>
+
+                <!-- Interactive Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2" id="skill-filters" role="tablist">
+                    <button type="button" data-filter="all" class="skill-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-emerald-500 text-obsidian transition" data-i18n="tab_all">Todos</button>
+                    <button type="button" data-filter="manual" class="skill-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition" data-i18n="tab_manual">Testes Manuais & Exploratórios</button>
+                    <button type="button" data-filter="api" class="skill-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition" data-i18n="tab_api">APIs & Banco de Dados</button>
+                    <button type="button" data-filter="management" class="skill-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition" data-i18n="tab_management">Gestão & Metodologias</button>
+                </div>
+            </div>
+
+            <!-- Categorized QA Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="skills-grid">
+                
+                <!-- Category 1: Testes Manuais & Exploratórios -->
+                <div class="skill-category-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="manual">
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 11l3 3L22 4"></path>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white" data-i18n="cat_manual_title">Testes Manuais & Exploratórios</h3>
+                                <p class="text-xs text-slate-400 font-mono">Functional & Risk-Based QA</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-emerald-300">Test Planning</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">Test Cases Design</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-cyan-300">Exploratory Testing</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">Regression Testing</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">Smoke / Sanity Testing</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-amber-300">ISTQB Practices</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-400 font-mono" data-i18n="cat_manual_footer">
+                        Técnicas: BVA, Particionamento de Equivalência & Tabela de Decisão
+                    </div>
+                </div>
+
+                <!-- Category 2: APIs & Banco de Dados -->
+                <div class="skill-category-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="api">
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white" data-i18n="cat_api_title">APIs & Banco de Dados</h3>
+                                <p class="text-xs text-slate-400 font-mono">Integration & Data Integrity</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-orange-300">Postman</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-emerald-300">Swagger / OpenAPI</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-cyan-300">REST API Validation</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">SQL Data Validation</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">JSON & HTTP Status Codes</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">Browser DevTools</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-400 font-mono" data-i18n="cat_api_footer">
+                        Validação de contratos, autenticação JWT e integridade relacional
+                    </div>
+                </div>
+
+                <!-- Category 3: Gestão & Metodologias -->
+                <div class="skill-category-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="management">
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                                    <line x1="15" y1="3" x2="15" y2="21"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white" data-i18n="cat_mgmt_title">Gestão & Metodologias</h3>
+                                <p class="text-xs text-slate-400 font-mono">STLC, BDD & Defect Lifecycle</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-sky-300">Jira</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-emerald-300">TestRail</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-purple-300">Zephyr</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-cyan-300">BDD / Gherkin</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-slate-200">Agile / Scrum</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-medium text-rose-300">Bug Reporting</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-400 font-mono" data-i18n="cat_mgmt_footer">
+                        Rastreabilidade ponta a ponta, triagem de defeitos e métricas QA
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. FEATURED QA CASE STUDIES SECTION -->
+        <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/60 reveal">
+            <div class="mb-12">
+                <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="proj_tag">// 03. Portfólio Prático de QA</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-2" data-i18n="proj_title">Cases de QA & Documentação de Testes</h2>
+                <p class="text-slate-400 text-sm mt-2 max-w-2xl" data-i18n="proj_subtitle">
+                    Clique em qualquer estudo de caso abaixo para inspecionar a estratégia de testes, cenários de borda e um exemplo real de Bug Report estruturado.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                
+                <!-- Case 1: Plano de Testes E2E & Matriz de Rastreabilidade (E-commerce Checkout) -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-40 bg-gradient-to-br from-slate-900 via-emerald-950/45 to-slate-900 border-b border-slate-800 p-5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-mono text-[11px]">Case 01 • E2E & RTM</span>
+                                <span class="font-mono text-xs text-emerald-400">68 Test Cases</span>
+                            </div>
+                            <div class="font-mono text-[11px] text-slate-400 leading-relaxed">
+                                <span class="text-emerald-400">GIVEN</span> customer proceeds to checkout<br>
+                                <span class="text-cyan-400">WHEN</span> promo coupon + payment are applied<br>
+                                <span class="text-amber-300">THEN</span> totals, taxes & stock update accurately
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition editable-field" contenteditable="false" data-i18n="c1_title">
+                                Plano de Testes E2E & Matriz de Rastreabilidade (E-commerce Checkout)
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed editable-field" contenteditable="false" data-i18n="c1_desc">
+                                Elaboração completa de Plano de Testes, Matriz de Rastreabilidade de Requisitos (RTM) e cenários BDD/Gherkin cobrindo regras de frete, cupons cumulativos e falhas de pagamento.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 space-y-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-emerald-300">Test Plan</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-cyan-300">RTM</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-amber-300">BDD / Gherkin</span>
+                        </div>
+                        <button type="button" onclick="openCaseModal(0)" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-emerald-500 hover:text-obsidian border border-slate-700 hover:border-emerald-500 text-xs font-mono font-semibold text-slate-200 transition flex items-center justify-center gap-2">
+                            <span data-i18n="btn_inspect_case">Inspecionar Case & Bug Report</span>
+                            <span>↗</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Case 2: Validação de APIs REST & Integridade de Dados (Postman + SQL) -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-40 bg-gradient-to-br from-slate-900 via-cyan-950/45 to-slate-900 border-b border-slate-800 p-5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 font-mono text-[11px]">Case 02 • API & SQL</span>
+                                <span class="font-mono text-xs text-cyan-400">Postman + SQL</span>
+                            </div>
+                            <div class="font-mono text-[11px] text-slate-400 leading-relaxed">
+                                <span class="text-cyan-400">POST</span> /api/v1/orders → <span class="text-emerald-400">201 Created</span><br>
+                                <span class="text-cyan-400">POST</span> /api/v1/orders (invalid) → <span class="text-rose-400">422 Error</span><br>
+                                <span class="text-slate-400">SELECT status FROM orders WHERE id = 109;</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition editable-field" contenteditable="false" data-i18n="c2_title">
+                                Validação de APIs REST & Integridade de Dados (Postman + SQL)
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed editable-field" contenteditable="false" data-i18n="c2_desc">
+                                Suíte de testes de API no Postman validando autenticação JWT, schemas JSON, status codes HTTP (2xx/4xx/5xx) e conferência cruzada via consultas SQL no banco de dados.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 space-y-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-orange-300">Postman</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-cyan-300">Swagger</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-emerald-300">SQL Validation</span>
+                        </div>
+                        <button type="button" onclick="openCaseModal(1)" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-cyan-500 hover:text-obsidian border border-slate-700 hover:border-cyan-500 text-xs font-mono font-semibold text-slate-200 transition flex items-center justify-center gap-2">
+                            <span data-i18n="btn_inspect_case">Inspecionar Case & Bug Report</span>
+                            <span>↗</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Case 3: Testes Exploratórios & Reporte de Bugs Críticos (Mobile/Web App) -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="h-40 bg-gradient-to-br from-slate-900 via-rose-950/30 to-slate-900 border-b border-slate-800 p-5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-300 font-mono text-[11px]">Case 03 • Exploratory</span>
+                                <span class="font-mono text-xs text-rose-400">Jira / Zephyr</span>
+                            </div>
+                            <div class="font-mono text-[11px] text-slate-400 leading-relaxed">
+                                <span class="text-rose-400">[BUG-207]</span> Severity: Critical | Priority: P1<br>
+                                <span class="text-slate-300">Duplicate transaction on Slow 3G retry</span><br>
+                                <span class="text-emerald-400">Resolution: Retested & Closed</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition editable-field" contenteditable="false" data-i18n="c3_title">
+                                Testes Exploratórios & Reporte de Bugs Críticos (Mobile/Web App)
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed editable-field" contenteditable="false" data-i18n="c3_desc">
+                                Sessões exploratórias baseadas em risco (SBTM) em aplicação responsiva Mobile/Web, identificando falhas de concorrência, controle de acesso (RBAC) e perda de estado offline.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 space-y-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-rose-300">Bug Reporting</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-emerald-300">Exploratory QA</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-sky-300">Jira</span>
+                        </div>
+                        <button type="button" onclick="openCaseModal(2)" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-emerald-500 hover:text-obsidian border border-slate-700 hover:border-emerald-500 text-xs font-mono font-semibold text-slate-200 transition flex items-center justify-center gap-2">
+                            <span data-i18n="btn_inspect_case">Inspecionar Case & Bug Report</span>
+                            <span>↗</span>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 5. EXPERIENCE & CERTIFICATIONS TIMELINE (100% QA & SOFTWARE TESTING) -->
+        <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/60 reveal">
+            <div class="mb-12">
+                <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="exp_tag">// 04. Carreira & Qualificações QA</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-2" data-i18n="exp_title">Experiência em QA & Certificações</h2>
+                <p class="text-slate-400 text-sm mt-2 max-w-2xl" data-i18n="exp_subtitle">
+                    Atuação focada exclusivamente em Garantia da Qualidade de Software, documentação de testes e boas práticas internacionais.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Left 7 Cols: QA Roles Timeline -->
+                <div class="lg:col-span-7">
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-6" data-i18n="exp_col_roles">Atuação Profissional em Software QA</h3>
+                    <div class="relative border-l-2 border-slate-800 ml-3 space-y-8">
+                        
+                        <!-- QA Role 1 -->
+                        <div class="relative pl-7">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-obsidian"></span>
+                            <div class="glass-card rounded-2xl p-6">
+                                <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                                    <div>
+                                        <h4 class="text-lg font-bold text-white editable-field" contenteditable="false" data-i18n="role_1_title">Software Tester / Quality Assurance Analyst</h4>
+                                        <p class="text-emerald-400 font-medium text-sm editable-field" contenteditable="false" data-i18n="role_1_company">Garantia da Qualidade, Testes Funcionais & APIs</p>
+                                    </div>
+                                    <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-300 editable-field" contenteditable="false" data-i18n="role_1_date">QA Specialist</span>
+                                </div>
+                                <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-emerald-400 mt-0.5">▸</span>
+                                        <span class="editable-field" contenteditable="false" data-i18n="role_1_b1">Elaboração de planos de teste, matrizes de rastreabilidade (RTM) e casos de teste detalhados em TestRail e Zephyr alinhados aos critérios de aceite.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-emerald-400 mt-0.5">▸</span>
+                                        <span class="editable-field" contenteditable="false" data-i18n="role_1_b2">Execução de testes manuais, exploratórios, Smoke/Sanity e regressão em aplicações web e mobile, além de validação de contratos REST API no Postman e consultas SQL.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-emerald-400 mt-0.5">▸</span>
+                                        <span class="editable-field" contenteditable="false" data-i18n="role_1_b3">Gestão completa do ciclo de vida de defeitos no Jira (triagem, passos de reprodução, evidências técnicas, severidade/prioridade e reteste).</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- QA Role 2 -->
+                        <div class="relative pl-7">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-obsidian"></span>
+                            <div class="glass-card rounded-2xl p-6">
+                                <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                                    <div>
+                                        <h4 class="text-lg font-bold text-white editable-field" contenteditable="false" data-i18n="role_2_title">QA Tester / Test Documentation Analyst</h4>
+                                        <p class="text-cyan-400 font-medium text-sm editable-field" contenteditable="false" data-i18n="role_2_company">Testes Regressivos, BDD/Gherkin & Qualidade Ágil</p>
+                                    </div>
+                                    <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-300 editable-field" contenteditable="false" data-i18n="role_2_date">Agile QA</span>
+                                </div>
+                                <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cyan-400 mt-0.5">▸</span>
+                                        <span class="editable-field" contenteditable="false" data-i18n="role_2_b1">Atuação preventiva em cerimônias Scrum (refinamento e planning), escrevendo cenários BDD (Given-When-Then) para eliminar ambiguidades antes da implementação.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cyan-400 mt-0.5">▸</span>
+                                        <span class="editable-field" contenteditable="false" data-i18n="role_2_b2">Consolidação de relatórios de execução de testes e métricas de qualidade (Pass Rate, cobertura de requisitos e densidade de defeitos) para apoio ao Go/No-Go.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: QA Certifications -->
+                <div class="lg:col-span-5">
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-6" data-i18n="exp_col_certs">Certificações & Formação em Testes</h3>
+                    <div class="space-y-4">
+                        
+                        <!-- Cert 1: ISTQB CTFL -->
+                        <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="8" r="7"></circle>
+                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                                </svg>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[11px] editable-field" contenteditable="false">ISTQB® Certified</span>
+                                <h4 class="text-base font-bold text-white editable-field" contenteditable="false">CTFL — Certified Tester Foundation Level</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed editable-field" contenteditable="false" data-i18n="cert_1_desc">
+                                    Fundamentos internacionais de teste de software, técnicas de caixa-preta/caixa-branca, gerenciamento de testes e ciclo de vida de defeitos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Cert 2: Agile Tester -->
+                        <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    <path d="m9 12 2 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="inline-block px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[11px] editable-field" contenteditable="false">Agile Quality</span>
+                                <h4 class="text-base font-bold text-white editable-field" contenteditable="false">Agile Tester & BDD Quality Practices</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed editable-field" contenteditable="false" data-i18n="cert_2_desc">
+                                    Testes contínuos em equipes Scrum/Kanban, testes exploratórios baseados em risco e especificação por exemplos com Gherkin.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Cert 3: API & SQL Testing -->
+                        <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="inline-block px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-[11px] editable-field" contenteditable="false">API & Data QA</span>
+                                <h4 class="text-base font-bold text-white editable-field" contenteditable="false">REST API Testing (Postman) & SQL for QA</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed editable-field" contenteditable="false" data-i18n="cert_3_desc">
+                                    Validação de serviços RESTful, contratos Swagger/OpenAPI, asserções de resposta JSON e auditoria de dados via SQL.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION WITH LINKEDIN & COPY-EMAIL BUTTON -->
+        <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/60 reveal">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-slate-700/80 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400" data-i18n="contact_tag">// 05. Contato Profissional</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="contact_title">Vamos Conversar sobre Qualidade de Software?</h2>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl" data-i18n="contact_subtitle">
+                            Estou disponível para oportunidades como Software Tester ou QA Analyst. Conecte-se comigo pelo LinkedIn ou copie meu e-mail abaixo para entrarmos em contato.
+                        </p>
+
+                        <!-- Action Row: LinkedIn CTA + Copy Email Button -->
+                        <div class="flex flex-wrap items-center gap-4 pt-3">
+                            <a href="https://www.linkedin.com/in/bruno-santos-tester/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-obsidian font-bold text-sm shadow-lg shadow-emerald-500/20 transition inline-flex items-center gap-2.5">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                </svg>
+                                <span data-i18n="contact_linkedin_btn">Abrir Perfil no LinkedIn</span>
+                            </a>
+
+                            <button type="button" id="copy-email-btn" class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-mono text-xs sm:text-sm transition inline-flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <span id="email-address-text" class="editable-field" contenteditable="false">bruno.santos.qa@email.com</span>
+                                <span id="copy-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px]" data-i18n="copy_label">Copiar</span>
+                            </button>
+                        </div>
+
+                        <!-- Copy Toast Feedback -->
+                        <div id="copy-feedback" class="hidden text-xs font-mono text-emerald-400 pt-1" data-i18n="copy_success">
+                            ✓ E-mail copiado para a área de transferência!
+                        </div>
+                    </div>
+
+                    <!-- Right Summary Box -->
+                    <div class="lg:col-span-5 bg-obsidian/80 border border-slate-800 rounded-2xl p-6 space-y-4 font-mono text-xs">
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                            <span class="text-slate-400">LinkedIn URL</span>
+                            <a href="https://www.linkedin.com/in/bruno-santos-tester/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline truncate max-w-[210px]">
+                                /in/bruno-santos-tester
+                            </a>
+                        </div>
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                            <span class="text-slate-400" data-i18n="info_role_label">Cargo</span>
+                            <span class="text-white">Software Tester / QA Analyst</span>
+                        </div>
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                            <span class="text-slate-400" data-i18n="info_loc_label">Localização</span>
+                            <span class="text-white editable-field" contenteditable="false">Gold Coast, QLD, Australia</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400" data-i18n="info_status_label">Status</span>
+                            <span class="text-emerald-400" data-i18n="info_status_val">● Disponível para QA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-obsidian/90 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-emerald-400">BS</span>
+                <span>© 2026 Bruno Santos • Software Tester & Quality Assurance (QA) Analyst.</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="https://www.linkedin.com/in/bruno-santos-tester/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">LinkedIn</a>
+                <a href="#skills" class="hover:text-emerald-400 transition" data-i18n="nav_skills">Competências QA</a>
+                <a href="#projects" class="hover:text-emerald-400 transition" data-i18n="nav_projects">Cases de QA</a>
+                <a href="#top" class="hover:text-white transition font-mono">↑ Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DETAILED QA CASE STUDY MODAL WITH STRUCTURED BUG REPORT PREVIEW -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card bg-surface border border-slate-700 rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeCaseModal()" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition font-mono" aria-label="Fechar modal">
+                ✕
+            </button>
+
+            <div class="space-y-1 pr-10">
+                <span id="modal-badge" class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-xs">QA Case Study</span>
+                <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white pt-1">Case Title</h3>
+            </div>
+
+            <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+
+            <!-- Test Scope & Edge Cases -->
+            <div class="bg-obsidian/90 border border-slate-800 rounded-xl p-4 space-y-2">
+                <h4 class="text-xs font-mono uppercase text-cyan-400" data-i18n="modal_scope_title">Estratégia & Cenários de Teste Cobertos</h4>
+                <ul id="modal-scope-list" class="space-y-1.5 text-xs sm:text-sm text-slate-300"></ul>
+            </div>
+
+            <!-- Realistic Structured Bug Report Preview -->
+            <div class="bg-rose-950/25 border border-rose-500/35 rounded-xl p-4 space-y-2.5 font-mono text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-rose-500/20">
+                    <span class="text-rose-300 font-bold" id="modal-bug-id">BUG-101 • Structured Defect Report</span>
+                    <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[11px]" id="modal-bug-meta">Severity: Critical | Priority: P1</span>
+                </div>
+                <div class="space-y-1.5 text-slate-300 leading-relaxed">
+                    <div><span class="text-slate-400" data-i18n="bug_env_label">Ambiente:</span> <span id="modal-bug-env"></span></div>
+                    <div><span class="text-slate-400" data-i18n="bug_steps_label">Passos para Reproduzir:</span> <span id="modal-bug-steps"></span></div>
+                    <div><span class="text-amber-300" data-i18n="bug_expected_label">Resultado Esperado:</span> <span id="modal-bug-expected"></span></div>
+                    <div><span class="text-rose-300" data-i18n="bug_actual_label">Resultado Atual:</span> <span id="modal-bug-actual"></span></div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                <a href="https://www.linkedin.com/in/bruno-santos-tester/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-xs transition inline-flex items-center gap-2">
+                    <span data-i18n="modal_linkedin_cta">Discutir Case no LinkedIn ↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLEAN SELF-CONTAINED JAVASCRIPT -->
+    <script>
+        // 1. Complete Bilingual Dictionary (PT-BR & EN)
+        const translations = {
+            pt: {
+                nav_about: 'Sobre',
+                nav_skills: 'Competências QA',
+                nav_projects: 'Cases de QA',
+                nav_experience: 'Experiência & Certificações',
+                nav_contact: 'Contato',
+                btn_edit_mode: 'Editar Página',
+                btn_save_mode: 'Salvar Edições',
+                edit_banner_msg: 'Modo de Edição Ativo: Clique em qualquer título, empresa, data ou e-mail para alterar o texto. Clique em "Salvar Edições" para finalizar.',
+                hero_status: 'Disponível para oportunidades em QA',
+                hero_greeting: 'Olá, eu sou',
+                hero_role: 'Software Tester | Quality Assurance (QA) Analyst',
+                hero_summary: 'Analista de Garantia da Qualidade focado na prevenção de defeitos, confiabilidade de software e validação rigorosa de aplicações. Experiência prática em testes funcionais, exploratórios, regressivos, validação de APIs REST e integridade de dados.',
+                hero_cta_cases: 'Ver Cases de QA',
+                hero_cta_contact: 'Contato',
+                metric_1: 'Ciclo Completo QA',
+                metric_2: 'Validação de Dados',
+                metric_3: 'Padrões de Qualidade',
+                about_tag: '// 01. Mentalidade de Qualidade',
+                about_title: 'Prevenção de Falhas e Confiabilidade em Cada Entrega',
+                about_subtitle: 'Atuação 100% dedicada à Garantia da Qualidade de Software, unindo pensamento analítico, rigor técnico e comunicação clara com o time de produto.',
+                pillar_1_title: 'Olhar Crítico & Exploratório',
+                pillar_1_desc: 'Descoberta antecipada de casos de borda, falhas em regras de negócio e gargalos de usabilidade.',
+                pillar_2_title: 'Documentação & Rastreabilidade',
+                pillar_2_desc: 'Planos de teste estruturados, matrizes de rastreabilidade (RTM) e bug reports objetivos com evidências.',
+                about_p1: 'Sou <strong>Testador de Software / Analista de Quality Assurance (QA)</strong> com atuação focada exclusivamente em assegurar que sistemas web, mobile e APIs entreguem precisão funcional, estabilidade e uma excelente jornada para o usuário final.',
+                about_p2: 'Participo ativamente de todas as etapas do ciclo de qualidade (STLC): refinamento de histórias de usuário e critérios de aceite em BDD/Gherkin, criação de planos e casos de teste aplicando técnicas como Particionamento de Equivalência e Análise de Valor Limite, execução de testes funcionais, exploratórios, Smoke/Sanity e regressão.',
+                about_p3: 'No back-end e camada de dados, valido contratos de APIs REST via Postman e Swagger/OpenAPI e executo consultas SQL para confirmar a integridade das informações persistidas, documentando cada defeito de forma clara e reproduzível no Jira, TestRail ou Zephyr.',
+                skills_tag: '// 02. Competências Técnicas em QA',
+                skills_title: 'Habilidades & Ferramentas de Teste',
+                tab_all: 'Todos',
+                tab_manual: 'Testes Manuais & Exploratórios',
+                tab_api: 'APIs & Banco de Dados',
+                tab_management: 'Gestão & Metodologias',
+                cat_manual_title: 'Testes Manuais & Exploratórios',
+                cat_manual_footer: 'Técnicas: BVA, Particionamento de Equivalência & Tabela de Decisão',
+                cat_api_title: 'APIs & Banco de Dados',
+                cat_api_footer: 'Validação de contratos, autenticação JWT e integridade relacional',
+                cat_mgmt_title: 'Gestão & Metodologias',
+                cat_mgmt_footer: 'Rastreabilidade ponta a ponta, triagem de defeitos e métricas QA',
+                proj_tag: '// 03. Portfólio Prático de QA',
+                proj_title: 'Cases de QA & Documentação de Testes',
+                proj_subtitle: 'Clique em qualquer estudo de caso abaixo para inspecionar a estratégia de testes, cenários de borda e um exemplo real de Bug Report estruturado.',
+                c1_title: 'Plano de Testes E2E & Matriz de Rastreabilidade (E-commerce Checkout)',
+                c1_desc: 'Elaboração completa de Plano de Testes, Matriz de Rastreabilidade de Requisitos (RTM) e cenários BDD/Gherkin cobrindo regras de frete, cupons cumulativos e falhas de pagamento.',
+                c2_title: 'Validação de APIs REST & Integridade de Dados (Postman + SQL)',
+                c2_desc: 'Suíte de testes de API no Postman validando autenticação JWT, schemas JSON, status codes HTTP (2xx/4xx/5xx) e conferência cruzada via consultas SQL no banco de dados.',
+                c3_title: 'Testes Exploratórios & Reporte de Bugs Críticos (Mobile/Web App)',
+                c3_desc: 'Sessões exploratórias baseadas em risco (SBTM) em aplicação responsiva Mobile/Web, identificando falhas de concorrência, controle de acesso (RBAC) e perda de estado offline.',
+                btn_inspect_case: 'Inspecionar Case & Bug Report',
+                exp_tag: '// 04. Carreira & Qualificações QA',
+                exp_title: 'Experiência em QA & Certificações',
+                exp_subtitle: 'Atuação focada exclusivamente em Garantia da Qualidade de Software, documentação de testes e boas práticas internacionais.',
+                exp_col_roles: 'Atuação Profissional em Software QA',
+                role_1_title: 'Software Tester / Quality Assurance Analyst',
+                role_1_company: 'Garantia da Qualidade, Testes Funcionais & APIs',
+                role_1_date: 'QA Specialist',
+                role_1_b1: 'Elaboração de planos de teste, matrizes de rastreabilidade (RTM) e casos de teste detalhados em TestRail e Zephyr alinhados aos critérios de aceite.',
+                role_1_b2: 'Execução de testes manuais, exploratórios, Smoke/Sanity e regressão em aplicações web e mobile, além de validação de contratos REST API no Postman e consultas SQL.',
+                role_1_b3: 'Gestão completa do ciclo de vida de defeitos no Jira (triagem, passos de reprodução, evidências técnicas, severidade/prioridade e reteste).',
+                role_2_title: 'QA Tester / Test Documentation Analyst',
+                role_2_company: 'Testes Regressivos, BDD/Gherkin & Qualidade Ágil',
+                role_2_date: 'Agile QA',
+                role_2_b1: 'Atuação preventiva em cerimônias Scrum (refinamento e planning), escrevendo cenários BDD (Given-When-Then) para eliminar ambiguidades antes da implementação.',
+                role_2_b2: 'Consolidação de relatórios de execução de testes e métricas de qualidade (Pass Rate, cobertura de requisitos e densidade de defeitos) para apoio ao Go/No-Go.',
+                exp_col_certs: 'Certificações & Formação em Testes',
+                cert_1_desc: 'Fundamentos internacionais de teste de software, técnicas de caixa-preta/caixa-branca, gerenciamento de testes e ciclo de vida de defeitos.',
+                cert_2_desc: 'Testes contínuos em equipes Scrum/Kanban, testes exploratórios baseados em risco e especificação por exemplos com Gherkin.',
+                cert_3_desc: 'Validação de serviços RESTful, contratos Swagger/OpenAPI, asserções de resposta JSON e auditoria de dados via SQL.',
+                contact_tag: '// 05. Contato Profissional',
+                contact_title: 'Vamos Conversar sobre Qualidade de Software?',
+                contact_subtitle: 'Estou disponível para oportunidades como Software Tester ou QA Analyst. Conecte-se comigo pelo LinkedIn ou copie meu e-mail abaixo para entrarmos em contato.',
+                contact_linkedin_btn: 'Abrir Perfil no LinkedIn',
+                copy_label: 'Copiar',
+                copy_success: '✓ E-mail copiado para a área de transferência!',
+                info_role_label: 'Cargo',
+                info_loc_label: 'Localização',
+                info_status_label: 'Status',
+                info_status_val: '● Disponível para QA',
+                modal_scope_title: 'Estratégia & Cenários de Teste Cobertos',
+                bug_env_label: 'Ambiente:',
+                bug_steps_label: 'Passos para Reproduzir:',
+                bug_expected_label: 'Resultado Esperado:',
+                bug_actual_label: 'Resultado Atual:',
+                modal_linkedin_cta: 'Discutir Case no LinkedIn ↗'
+            },
+            en: {
+                nav_about: 'About',
+                nav_skills: 'QA Skills',
+                nav_projects: 'QA Case Studies',
+                nav_experience: 'Experience & Certifications',
+                nav_contact: 'Contact',
+                btn_edit_mode: 'Edit Page',
+                btn_save_mode: 'Save Changes',
+                edit_banner_msg: 'Edit Mode Active: Click any title, company, date, or email to update the text directly. Click "Save Changes" when finished.',
+                hero_status: 'Open to QA & Software Testing roles',
+                hero_greeting: 'Hi, I am',
+                hero_role: 'Software Tester | Quality Assurance (QA) Analyst',
+                hero_summary: 'Quality Assurance Analyst focused on defect prevention, software reliability, and thorough application validation. Hands-on experience in functional, exploratory, and regression testing, REST API validation, and SQL data integrity.',
+                hero_cta_cases: 'View QA Case Studies',
+                hero_cta_contact: 'Contact',
+                metric_1: 'Full STLC Coverage',
+                metric_2: 'API & SQL Validation',
+                metric_3: 'Quality Standards',
+                about_tag: '// 01. Quality Mindset',
+                about_title: 'Defect Prevention & Reliability in Every Release',
+                about_subtitle: '100% dedicated to Software Quality Assurance, combining analytical thinking, technical rigor, and clear product communication.',
+                pillar_1_title: 'Critical & Exploratory Mindset',
+                pillar_1_desc: 'Early discovery of boundary conditions, business rule inconsistencies, and usability bottlenecks.',
+                pillar_2_title: 'Documentation & Traceability',
+                pillar_2_desc: 'Structured test plans, Requirements Traceability Matrices (RTM), and reproducible bug reports with evidence.',
+                about_p1: 'I am a <strong>Software Tester / Quality Assurance (QA) Analyst</strong> dedicated exclusively to ensuring web, mobile, and API systems deliver functional accuracy, stability, and a seamless end-user experience.',
+                about_p2: 'I actively contribute across the entire Software Testing Life Cycle (STLC): refining user stories and BDD/Gherkin acceptance criteria, authoring test plans and test cases using Equivalence Partitioning and Boundary Value Analysis, and executing functional, exploratory, Smoke/Sanity, and regression suites.',
+                about_p3: 'On the back-end and data layer, I validate REST API contracts using Postman and Swagger/OpenAPI and run SQL queries to verify persisted data integrity, documenting every defect clearly in Jira, TestRail, or Zephyr.',
+                skills_tag: '// 02. Core QA Competencies',
+                skills_title: 'Testing Skills & QA Toolkit',
+                tab_all: 'All',
+                tab_manual: 'Manual & Exploratory',
+                tab_api: 'APIs & Database',
+                tab_management: 'Management & Methodologies',
+                cat_manual_title: 'Manual & Exploratory Testing',
+                cat_manual_footer: 'Techniques: BVA, Equivalence Partitioning & Decision Tables',
+                cat_api_title: 'APIs & Database Validation',
+                cat_api_footer: 'Contract assertions, JWT auth & relational data integrity',
+                cat_mgmt_title: 'Test Management & Methodologies',
+                cat_mgmt_footer: 'End-to-end traceability, defect triage & QA release metrics',
+                proj_tag: '// 03. Practical QA Portfolio',
+                proj_title: 'QA Case Studies & Test Documentation',
+                proj_subtitle: 'Click any case study below to inspect the testing strategy, edge cases covered, and a realistic structured Bug Report.',
+                c1_title: 'E2E Test Plan & Traceability Matrix (E-commerce Checkout)',
+                c1_desc: 'Comprehensive Test Plan, Requirements Traceability Matrix (RTM), and BDD/Gherkin scenarios covering shipping rules, stackable promo coupons, and payment failures.',
+                c2_title: 'REST API Validation & Data Integrity (Postman + SQL)',
+                c2_desc: 'Postman API test suite validating JWT authentication, JSON schemas, HTTP status codes (2xx/4xx/5xx), and cross-verification via SQL database queries.',
+                c3_title: 'Exploratory Testing & Critical Bug Reporting (Mobile/Web App)',
+                c3_desc: 'Risk-based exploratory sessions (SBTM) across a responsive Mobile/Web app, uncovering concurrency bugs, RBAC access flaws, and offline state loss.',
+                btn_inspect_case: 'Inspect Case & Bug Report',
+                exp_tag: '// 04. QA Career & Credentials',
+                exp_title: 'QA Experience & Certifications',
+                exp_subtitle: 'Experience strictly centered on Software Quality Assurance, test documentation, and international testing standards.',
+                exp_col_roles: 'Software QA Professional Experience',
+                role_1_title: 'Software Tester / Quality Assurance Analyst',
+                role_1_company: 'Quality Assurance, Functional & API Testing',
+                role_1_date: 'QA Specialist',
+                role_1_b1: 'Authored test plans, Requirements Traceability Matrices (RTM), and detailed test cases in TestRail and Zephyr aligned with acceptance criteria.',
+                role_1_b2: 'Executed manual, exploratory, Smoke/Sanity, and regression testing across web and mobile apps, plus REST API validation in Postman and SQL checks.',
+                role_1_b3: 'Managed the end-to-end defect lifecycle in Jira (triage, reproduction steps, technical evidence, severity/priority, and retesting).',
+                role_2_title: 'QA Tester / Test Documentation Analyst',
+                role_2_company: 'Regression Testing, BDD/Gherkin & Agile Quality',
+                role_2_date: 'Agile QA',
+                role_2_b1: 'Participated preventively in Scrum ceremonies (refinement and sprint planning), authoring BDD (Given-When-Then) scenarios to eliminate requirement ambiguity.',
+                role_2_b2: 'Compiled test execution reports and QA metrics (Pass Rate, requirement coverage, defect density) to support Go/No-Go release decisions.',
+                exp_col_certs: 'Testing Certifications & Training',
+                cert_1_desc: 'International software testing fundamentals, black-box/white-box test design techniques, test management, and defect lifecycle.',
+                cert_2_desc: 'Continuous testing in Scrum/Kanban teams, risk-based exploratory charters, and specification by example using Gherkin.',
+                cert_3_desc: 'RESTful service validation, Swagger/OpenAPI contracts, JSON response assertions, and SQL data auditing.',
+                contact_tag: '// 05. Professional Contact',
+                contact_title: 'Let’s Talk About Software Quality?',
+                contact_subtitle: 'Available for Software Tester or QA Analyst opportunities. Connect with me on LinkedIn or copy my email address below to get in touch.',
+                contact_linkedin_btn: 'Open LinkedIn Profile',
+                copy_label: 'Copy',
+                copy_success: '✓ Email copied to clipboard!',
+                info_role_label: 'Role',
+                info_loc_label: 'Location',
+                info_status_label: 'Status',
+                info_status_val: '● Open to QA Roles',
+                modal_scope_title: 'Test Strategy & Scenarios Covered',
+                bug_env_label: 'Environment:',
+                bug_steps_label: 'Steps to Reproduce:',
+                bug_expected_label: 'Expected Result:',
+                bug_actual_label: 'Actual Result:',
+                modal_linkedin_cta: 'Discuss Case on LinkedIn ↗'
+            }
+        };
+
+        // 2. Detailed QA Case Studies Data (with Structured Bug Report)
+        const qaCaseStudies = [
+            {
+                badge: 'Case 01 • E2E & RTM',
+                title: {
+                    pt: 'Plano de Testes E2E & Matriz de Rastreabilidade (E-commerce Checkout)',
+                    en: 'E2E Test Plan & Traceability Matrix (E-commerce Checkout)'
+                },
+                desc: {
+                    pt: 'Planejamento estruturado de testes para o fluxo crítico de checkout, mapeando 100% dos requisitos de negócio na Matriz de Rastreabilidade (RTM) e aplicando Análise de Valor Limite (BVA) em cupons, impostos e estoque.',
+                    en: 'Structured test planning for the critical checkout workflow, mapping 100% of business requirements in a Requirements Traceability Matrix (RTM) and applying Boundary Value Analysis (BVA) to coupons, taxes, and inventory.'
+                },
+                scope: {
+                    pt: [
+                        '68 casos de teste positivos e negativos documentados no TestRail com critérios de entrada e saída.',
+                        'Cenários BDD/Gherkin cobrindo cálculo de frete dinâmico, expiração de sessão e recusa de cartão.',
+                        'Testes de regressão e Smoke pós-correção garantindo integridade do cálculo final do pedido.'
+                    ],
+                    en: [
+                        '68 positive and negative test cases documented in TestRail with clear entry and exit criteria.',
+                        'BDD/Gherkin scenarios covering dynamic shipping rates, session timeout, and card decline flows.',
+                        'Post-fix Smoke and regression suites ensuring order total integrity.'
+                    ]
+                },
+                bug: {
+                    id: 'BUG-104 • Checkout Discount Calculation Error',
+                    meta: { pt: 'Severidade: Crítica | Prioridade: P1', en: 'Severity: Critical | Priority: P1' },
+                    env: { pt: 'Staging Web • Chrome 131 / Desktop & Mobile', en: 'Staging Web • Chrome 131 / Desktop & Mobile' },
+                    steps: {
+                        pt: '1) Adicionar 2 itens (total R$ 200); 2) Aplicar cupom FRETEGRATIS (mínimo R$ 150); 3) Remover 1 item deixando subtotal em R$ 90.',
+                        en: '1) Add 2 items ($200 total); 2) Apply FREESHIP coupon ($150 min); 3) Remove 1 item leaving subtotal at $90.'
+                    },
+                    expected: {
+                        pt: 'O cupom deve ser invalidado automaticamente e o valor do frete recalculado.',
+                        en: 'Coupon should automatically invalidate and standard shipping fee should be recalculated.'
+                    },
+                    actual: {
+                        pt: 'O sistema mantém o frete R$ 0,00 e permite concluir o pedido abaixo do valor mínimo.',
+                        en: 'System retains $0.00 shipping and allows order completion below the minimum threshold.'
+                    }
+                },
+                tags: ['Test Planning', 'RTM', 'BDD / Gherkin', 'TestRail', 'BVA']
+            },
+            {
+                badge: 'Case 02 • API & SQL Validation',
+                title: {
+                    pt: 'Validação de APIs REST & Integridade de Dados (Postman + SQL)',
+                    en: 'REST API Validation & Data Integrity (Postman + SQL)'
+                },
+                desc: {
+                    pt: 'Coleção automatizável no Postman baseada na especificação Swagger/OpenAPI para validar endpoints de pedidos e usuários, verificando contratos JSON, autenticação Bearer e consistência direta no banco relacional via SQL.',
+                    en: 'Postman collection built from Swagger/OpenAPI specs to validate order and user endpoints, verifying JSON contracts, Bearer token auth, and direct relational database consistency via SQL.'
+                },
+                scope: {
+                    pt: [
+                        'Validação de status codes HTTP (200, 201, 400, 401, 403, 404, 422) e tempo de resposta.',
+                        'Testes negativos: payloads malformados, campos obrigatórios nulos, tipos inválidos e tokens expirados.',
+                        'Consultas SQL (JOINs e constraints) confirmando que requisições rejeitadas (4xx) não gravam dados parciais.'
+                    ],
+                    en: [
+                        'Assertions on HTTP status codes (200, 201, 400, 401, 403, 404, 422) and response latency.',
+                        'Negative testing: malformed JSON payloads, null required fields, invalid data types, and expired tokens.',
+                        'SQL queries (JOINs & constraints) confirming rejected 4xx requests never persist partial records.'
+                    ]
+                },
+                bug: {
+                    id: 'BUG-218 • Unhandled HTTP 500 on Invalid Email Format',
+                    meta: { pt: 'Severidade: Alta | Prioridade: P1', en: 'Severity: High | Priority: P1' },
+                    env: { pt: 'QA API Environment • Postman v11 + PostgreSQL', en: 'QA API Environment • Postman v11 + PostgreSQL' },
+                    steps: {
+                        pt: '1) Autenticar com token válido; 2) Enviar PATCH /api/v1/customers/45 com payload {"email": "bruno@@invalid"}.',
+                        en: '1) Authenticate with valid token; 2) Send PATCH /api/v1/customers/45 with payload {"email": "bruno@@invalid"}.'
+                    },
+                    expected: {
+                        pt: 'Retornar HTTP 422 Unprocessable Entity com mensagem clara de validação de campo.',
+                        en: 'Return HTTP 422 Unprocessable Entity with a descriptive field validation message.'
+                    },
+                    actual: {
+                        pt: 'API retorna HTTP 500 Internal Server Error expondo stack trace interno no corpo da resposta.',
+                        en: 'API returns HTTP 500 Internal Server Error exposing internal stack trace in response body.'
+                    }
+                },
+                tags: ['Postman', 'Swagger / OpenAPI', 'REST APIs', 'SQL Validation', 'JSON']
+            },
+            {
+                badge: 'Case 03 • Exploratory & Bug Reporting',
+                title: {
+                    pt: 'Testes Exploratórios & Reporte de Bugs Críticos (Mobile/Web App)',
+                    en: 'Exploratory Testing & Critical Bug Reporting (Mobile/Web App)'
+                },
+                desc: {
+                    pt: 'Execução de sessões exploratórias baseadas em risco (SBTM) com charters focados em concorrência de cliques, controle de permissões por perfil (RBAC) e comportamento sob conexão instável.',
+                    en: 'Execution of risk-based exploratory testing sessions (SBTM) using charters focused on click concurrency, role-based access control (RBAC), and unstable network behavior.'
+                },
+                scope: {
+                    pt: [
+                        'Charters exploratórios de 60 minutos documentados no Zephyr com evidências em vídeo e logs de rede.',
+                        'Validação de segurança RBAC impedindo acesso direto via URL a rotas administrativas por perfis comuns.',
+                        'Simulação de rede lenta (Slow 3G) e perda de conexão durante submissão de formulários críticos.'
+                    ],
+                    en: [
+                        '60-minute exploratory charters documented in Zephyr with video captures and DevTools network logs.',
+                        'RBAC security verification preventing standard user roles from accessing admin routes via direct URL.',
+                        'Slow 3G throttling and offline drop simulations during critical form submissions.'
+                    ]
+                },
+                bug: {
+                    id: 'BUG-309 • Duplicate Payment Record on Rapid Double-Tap',
+                    meta: { pt: 'Severidade: Crítica | Prioridade: P1', en: 'Severity: Critical | Priority: P1' },
+                    env: { pt: 'Mobile Safari iOS / Chrome Android (Slow 3G Throttling)', en: 'Mobile Safari iOS / Chrome Android (Slow 3G Throttling)' },
+                    steps: {
+                        pt: '1) Ativar Slow 3G no DevTools; 2) Preencher transferência; 3) Tocar duas vezes rapidamente em "Confirmar".',
+                        en: '1) Enable Slow 3G throttling; 2) Fill transfer details; 3) Double-tap "Confirm" rapidly.'
+                    },
+                    expected: {
+                        pt: 'O botão deve ser desabilitado no primeiro clique, enviando apenas uma requisição POST.',
+                        en: 'Button should disable immediately on first tap, dispatching only a single POST request.'
+                    },
+                    actual: {
+                        pt: 'Duas requisições POST idênticas são disparadas e debitam o valor em duplicidade no banco.',
+                        en: 'Two identical POST requests are dispatched, creating duplicate debit entries in the database.'
+                    }
+                },
+                tags: ['Exploratory Testing', 'Bug Reporting', 'Jira', 'Zephyr', 'RBAC']
+            }
+        ];
+
+        let currentLang = 'pt';
+        let isEditMode = false;
+
+        // 3. Instant PT-BR / EN Language Switcher
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+
+            const btnPt = document.getElementById('lang-pt');
+            const btnEn = document.getElementById('lang-en');
+            if (lang === 'pt') {
+                btnPt.className = 'px-2.5 py-1 rounded-md bg-emerald-500 text-obsidian font-bold transition';
+                btnEn.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+            } else {
+                btnEn.className = 'px-2.5 py-1 rounded-md bg-emerald-500 text-obsidian font-bold transition';
+                btnPt.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            const editLabel = document.getElementById('edit-mode-label');
+            if (editLabel) {
+                editLabel.textContent = isEditMode ? translations[lang].btn_save_mode : translations[lang].btn_edit_mode;
+            }
+        }
+
+        document.getElementById('lang-pt').addEventListener('click', () => setLanguage('pt'));
+        document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
+
+        // 4. Quick Edit Mode Toggle (Inline Content Editing)
+        const toggleEditBtn = document.getElementById('toggle-edit-mode');
+        const editBanner = document.getElementById('edit-mode-banner');
+
+        toggleEditBtn.addEventListener('click', () => {
+            isEditMode = !isEditMode;
+            const editableFields = document.querySelectorAll('.editable-field');
+            const editLabel = document.getElementById('edit-mode-label');
+
+            editableFields.forEach(field => {
+                field.contentEditable = isEditMode ? 'true' : 'false';
+                if (isEditMode) {
+                    field.classList.add('ring-1', 'ring-emerald-400/70', 'bg-emerald-500/10', 'rounded', 'px-1.5');
+                } else {
+                    field.classList.remove('ring-1', 'ring-emerald-400/70', 'bg-emerald-500/10', 'rounded', 'px-1.5');
+                }
+            });
+
+            if (isEditMode) {
+                editLabel.textContent = translations[currentLang].btn_save_mode;
+                toggleEditBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-500 text-obsidian font-bold font-mono text-xs transition flex items-center gap-1.5';
+                editBanner.classList.remove('hidden');
+            } else {
+                editLabel.textContent = translations[currentLang].btn_edit_mode;
+                toggleEditBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-mono text-xs transition flex items-center gap-1.5';
+                editBanner.classList.add('hidden');
+            }
+        });
+
+        // 5. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 6. Interactive QA Skills Category Tabs
+        const filterButtons = document.querySelectorAll('.skill-filter-btn');
+        const skillCards = document.querySelectorAll('.skill-category-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterButtons.forEach(b => {
+                    b.className = 'skill-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition';
+                });
+                btn.className = 'skill-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-emerald-500 text-obsidian transition';
+
+                skillCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 7. QA Case Study Modal with Structured Bug Report Preview
+        const caseModal = document.getElementById('case-modal');
+
+        function openCaseModal(index) {
+            const item = qaCaseStudies[index];
+            document.getElementById('modal-badge').textContent = item.badge;
+            document.getElementById('modal-title').textContent = item.title[currentLang];
+            document.getElementById('modal-desc').textContent = item.desc[currentLang];
+
+            document.getElementById('modal-scope-list').innerHTML = item.scope[currentLang]
+                .map(point => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${point}</span></li>`)
+                .join('');
+
+            document.getElementById('modal-bug-id').textContent = item.bug.id;
+            document.getElementById('modal-bug-meta').textContent = item.bug.meta[currentLang];
+            document.getElementById('modal-bug-env').textContent = item.bug.env[currentLang];
+            document.getElementById('modal-bug-steps').textContent = item.bug.steps[currentLang];
+            document.getElementById('modal-bug-expected').textContent = item.bug.expected[currentLang];
+            document.getElementById('modal-bug-actual').textContent = item.bug.actual[currentLang];
+
+            document.getElementById('modal-tags').innerHTML = item.tags
+                .map(tag => `<span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-cyan-300">${tag}</span>`)
+                .join('');
+
+            caseModal.classList.remove('hidden');
+            caseModal.classList.add('flex');
+        }
+
+        function closeCaseModal() {
+            caseModal.classList.add('hidden');
+            caseModal.classList.remove('flex');
+        }
+
+        caseModal.addEventListener('click', (e) => {
+            if (e.target === caseModal) closeCaseModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !caseModal.classList.contains('hidden')) {
+                closeCaseModal();
+            }
+        });
+
+        // 8. Copy Email Button (Safe fallback using document.execCommand)
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyFeedback = document.getElementById('copy-feedback');
+        const copyBadge = document.getElementById('copy-badge');
+
+        copyEmailBtn.addEventListener('click', () => {
+            if (isEditMode) return;
+            const emailText = document.getElementById('email-address-text').textContent.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            copyBadge.textContent = currentLang === 'pt' ? 'Copiado!' : 'Copied!';
+            copyFeedback.classList.remove('hidden');
+
+            setTimeout(() => {
+                copyBadge.textContent = translations[currentLang].copy_label;
+                copyFeedback.classList.add('hidden');
+            }, 3000);
+        });
+
+        // 9. Smooth Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
